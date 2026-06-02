@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome ❤️</title>
+    <link rel="stylesheet" href="css/landing.css" />
+  </head>
+  <body>
+    <div class="floating-hearts" id="hearts"></div>
+    <div class="landing-container">
+      <h1>Hello Jessica! ❤️</h1>
+      <p>I have a very special question to ask you...</p>
+      <a href="proposal.html" class="start-button">Click to Open</a>
+    </div>
+
+    <script>
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        document.getElementById("hearts").appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
